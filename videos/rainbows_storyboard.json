@@ -1,0 +1,61 @@
+{
+  "title": "How Rainbows Form",
+  "hook": "Rainbows appear when sunlight meets raindrops.",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "title": "Sunlight and Rain",
+      "description": "Sunlight travels through the sky and hits raindrops.",
+      "narration": "Sunlight travels through the sky and hits raindrops.",
+      "visual_prompt": "Aerial view of sunlight rays hitting raindrops in a misty forest clearing, bright and colorful, cinematic style.",
+      "camera_movement": "Slow dolly forward",
+      "subject_movement": "Sunlight rays remain stationary, raindrops fall slightly",
+      "lighting": "Bright, natural sunlight with soft shadows",
+      "environment": "Forest clearing with mist and rain",
+      "duration_s": 4.0,
+      "transition": "Fade",
+      "required_assets": [
+        "sunlight",
+        "raindrops",
+        "forest"
+      ]
+    },
+    {
+      "scene_id": "s2",
+      "title": "Raindrops and Light",
+      "description": "Raindrops bend sunlight, splitting it into colors.",
+      "narration": "Raindrops bend sunlight, splitting it into colors.",
+      "visual_prompt": "Close-up of a raindrop with sunlight entering and refracting into a spectrum of colors, bright and vivid, cinematic style.",
+      "camera_movement": "Zoom in",
+      "subject_movement": "Raindrop remains still, light refracts inside",
+      "lighting": "Bright, colorful refraction inside the raindrop",
+      "environment": "Single raindrop with light entering from the side",
+      "duration_s": 4.0,
+      "transition": "Cut",
+      "required_assets": [
+        "raindrop",
+        "sunlight",
+        "colors"
+      ]
+    },
+    {
+      "scene_id": "s3",
+      "title": "Rainbow Appears",
+      "description": "The refracted light creates a rainbow in the sky.",
+      "narration": "The refracted light creates a rainbow in the sky.",
+      "visual_prompt": "Wide shot of a rainbow arching over a forest, colorful and vibrant, cinematic style.",
+      "camera_movement": "Pan across the rainbow",
+      "subject_movement": "Rainbow remains still, forest background moves slightly",
+      "lighting": "Bright, colorful sky with natural lighting",
+      "environment": "Forest with a rainbow in the sky",
+      "duration_s": 4.0,
+      "transition": "Fade out",
+      "required_assets": [
+        "rainbow",
+        "sky",
+        "forest"
+      ]
+    }
+  ],
+  "call_to_action": null
+}

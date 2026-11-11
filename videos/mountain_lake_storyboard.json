@@ -1,0 +1,49 @@
+{
+  "title": "Morning at the Mountain Lake",
+  "hook": "A peaceful journey through a mountain lake's transformation from dawn to daylight.",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "title": "Dawn Mist",
+      "description": "Sunrise breaks through the mist over the calm lake surface.",
+      "narration": "Golden light filters through morning mist over still waters.",
+      "visual_prompt": "A wide shot of a mountain lake under a pink and gold sunrise, mist rising from the water, serene atmosphere, cinematic style, 16:9 aspect ratio",
+      "camera_movement": "slow zoom out",
+      "subject_movement": "none",
+      "lighting": "soft golden light through mist",
+      "environment": "mountain lake surrounded by pine trees",
+      "duration_s": 4.0,
+      "transition": "fade",
+      "required_assets": []
+    },
+    {
+      "scene_id": "s2",
+      "title": "Morning Light",
+      "description": "Sunlight reflects on the lake as birds begin to sing.",
+      "narration": "Sunlight dances on the lake as birds awaken to the day.",
+      "visual_prompt": "A wide-angle shot of a mountain lake reflecting sunlight, birds flying overhead, calm surface, cinematic style, 16:9 aspect ratio",
+      "camera_movement": "steady tracking shot left",
+      "subject_movement": "birds fly across frame",
+      "lighting": "golden light reflecting on water",
+      "environment": "mountain lake with pine trees and distant peaks",
+      "duration_s": 4.0,
+      "transition": "dissolve",
+      "required_assets": []
+    },
+    {
+      "scene_id": "s3",
+      "title": "Bright Daylight",
+      "description": "The lake glows under bright sunlight with a clear blue sky.",
+      "narration": "Bright sunlight bathes the lake in a warm, golden glow.",
+      "visual_prompt": "A wide shot of a mountain lake under a clear blue sky, golden sunlight reflecting on water, serene atmosphere, cinematic style, 16:9 aspect ratio",
+      "camera_movement": "slow dolly back",
+      "subject_movement": "none",
+      "lighting": "bright golden sunlight",
+      "environment": "mountain lake with pine trees and clear sky",
+      "duration_s": 4.0,
+      "transition": "cut",
+      "required_assets": []
+    }
+  ],
+  "call_to_action": null
+}

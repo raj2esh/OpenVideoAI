@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype A — Cinematic Director Studio</title><style>
+:root{--bg:#0d0c0b;--ink:#f1e9dc;--mut:#8c8478;--acc:#ffb347;--line:#2a2623}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Georgia,serif;display:flex;flex-direction:column;height:100vh}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font:12px monospace;letter-spacing:.15em;color:var(--mut)}
+main{flex:1;display:grid;grid-template-columns:1fr 280px;min-height:0}
+.stage{display:flex;flex-direction:column;min-height:0}
+.mon{flex:1;margin:12px;background:linear-gradient(135deg,#2b1d10,#0a0a14);border:1px solid var(--line);display:grid;place-items:center;position:relative;min-height:120px}
+.mon h1{font-weight:400;font-size:28px;margin:0;text-align:center;padding:0 12px}.mon small{position:absolute;left:10px;bottom:8px;font:11px monospace;color:var(--acc)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line)}
+.sc{flex:0 0 120px;height:72px;border:1px solid var(--line);background:#181513;padding:6px;font:11px monospace;cursor:pointer;color:var(--mut)}
+.sc.on{border-color:var(--acc);color:var(--ink)}
+aside{border-left:1px solid var(--line);padding:14px;overflow:auto}
+label{display:block;font:11px monospace;color:var(--mut);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.1em}
+select,input,textarea{width:100%;background:#181513;color:var(--ink);border:1px solid var(--line);padding:8px;font:inherit}
+.act{background:var(--acc);color:#000;border:0;padding:12px;width:100%;margin-top:16px;font:600 13px monospace;letter-spacing:.1em;cursor:pointer}
+@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:1fr auto}aside{border-left:0;border-top:1px solid var(--line);max-height:40vh}}
+</style></head><body><header><span>OPENVIDEO · DIRECTOR</span><span id="st">SCENE 1/4</span></header>
+<main><div class="stage"><div class="mon"><h1 id="t">Dawn over the harbour</h1><small id="m">DOLLY IN · GOLDEN HOUR · 4.0s</small></div>
+<div class="strip" id="strip"></div></div>
+<aside><label>Camera</label><select id="cam"><option>Dolly in</option><option>Pan left</option><option>Static</option><option>Crane up</option></select>
+<label>Lighting</label><select id="lit"><option>Golden hour</option><option>Overcast</option><option>Neon night</option></select>
+<label>Duration (s)</label><input id="dur" type="number" value="4" min="1" max="10"><label>Narration</label><textarea id="nar" rows="4">Every morning the harbour wakes before the city does.</textarea>
+<button class="act" onclick="alert('Queued (prototype)')">GENERATE SCENE</button></aside></main>
+<script>const S=[["Dawn over the harbour","Dolly in","Golden hour",4],["The fishermen","Pan left","Overcast",5],["Market rush","Static","Golden hour",3],["Last light","Crane up","Neon night",6]];let c=0;
+const strip=document.getElementById('strip');S.forEach((s,i)=>{const d=document.createElement('div');d.className='sc';d.textContent=(i+1)+' · '+s[0];d.onclick=()=>sel(i);strip.appendChild(d)});
+function sel(i){c=i;[...strip.children].forEach((e,j)=>e.classList.toggle('on',j==i));const s=S[i];t.textContent=s[0];cam.value=s[1];lit.value=s[2];dur.value=s[3];st.textContent='SCENE '+(i+1)+'/'+S.length;upd()}
+function upd(){m.textContent=(cam.value+' · '+lit.value+' · '+dur.value+'s').toUpperCase()}
+[cam,lit,dur].forEach(e=>e.oninput=()=>{S[c][1]=cam.value;S[c][2]=lit.value;S[c][3]=dur.value;upd()});sel(0)</script></body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype C — Professional Editing Desk</title><style>
+:root{--bg:#121214;--p:#1b1b1f;--ln:#2e2e35;--ink:#ececf1;--mut:#85858f;--acc:#ff7a45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:auto 1fr 210px;grid-template-columns:150px 1fr 190px}
+.top{grid-column:1/4;display:flex;gap:8px;padding:8px 12px;border-bottom:1px solid var(--ln);align-items:center}
+.top b{margin-right:auto}button{background:var(--p);color:var(--ink);border:1px solid var(--ln);padding:6px 10px;border-radius:4px;cursor:pointer}button.a{background:var(--acc);color:#000;border:0}
+.lib,.insp{background:var(--p);padding:10px;overflow:auto;border-right:1px solid var(--ln)}.insp{border-left:1px solid var(--ln);border-right:0}
+.lib div{padding:8px;margin-bottom:6px;border:1px solid var(--ln);cursor:pointer}.mon{display:grid;place-items:center;background:#000;font:20px Georgia}
+.tl{grid-column:1/4;border-top:1px solid var(--ln);padding:8px;overflow:auto;position:relative}
+.trk{height:44px;margin:4px 0;background:var(--p);position:relative;display:flex;gap:2px}.clip{height:100%;background:#3a2a22;border:1px solid var(--acc);padding:4px;font-size:11px;cursor:pointer;overflow:hidden;white-space:nowrap}
+.clip.sel{background:#6a3a22}.aud .clip{background:#1f3a33;border-color:#4fc9a4}#ph{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:8px}
+input[type=range]{width:100%}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:auto 160px auto 1fr}.top{grid-column:1}.lib{display:none}.insp{border:0;border-top:1px solid var(--ln)}.tl{grid-column:1}}
+</style></head><body><div class="top"><b>Edit · Harbour documentary</b><button onclick="split()">Split</button><button onclick="del()">Delete</button><button onclick="undo()">Undo</button><button class="a" onclick="alert('Export (prototype)')">Export</button></div>
+<div class="lib"><b>Scenes</b><div onclick="add('Dawn')">+ Dawn</div><div onclick="add('Fishermen')">+ Fishermen</div><div onclick="add('Market')">+ Market</div></div>
+<div class="mon" id="mon">No clip</div><div class="insp"><b>Inspector</b><p id="ii">Select a clip</p><label>Volume<input type="range" id="vol" value="80"></label></div>
+<div class="tl" id="tl"><div class="trk" id="v"></div><div class="trk aud"><div class="clip" style="width:600px">Narration · Kokoro</div></div><div id="ph"></div></div>
+<script>let clips=[{n:'Dawn',w:160},{n:'Fishermen',w:200}],sel=0,hist=[];const snap=()=>hist.push(JSON.stringify(clips));
+function render(){v.innerHTML='';clips.forEach((c,i)=>{const d=document.createElement('div');d.className='clip'+(i==sel?' sel':'');d.style.width=c.w+'px';d.textContent=c.n;d.onclick=()=>{sel=i;render()};v.appendChild(d)});
+const c=clips[sel];mon.textContent=c?c.n:'No clip';ii.textContent=c?c.n+' · '+(c.w/40).toFixed(1)+'s':'Select a clip';ph.style.left=(8+(c?clips.slice(0,sel).reduce((a,x)=>a+x.w+2,0):0))+'px'}
+function add(n){snap();clips.push({n,w:160});sel=clips.length-1;render()}function del(){if(!clips.length)return;snap();clips.splice(sel,1);sel=Math.max(0,sel-1);render()}
+function split(){const c=clips[sel];if(!c||c.w<80)return;snap();const h=c.w/2;clips.splice(sel,1,{n:c.n+' a',w:h},{n:c.n+' b',w:h});render()}function undo(){if(hist.length){clips=JSON.parse(hist.pop());sel=0;render()}}render()</script></body></html>

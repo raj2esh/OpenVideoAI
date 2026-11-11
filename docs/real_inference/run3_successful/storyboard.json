@@ -1,0 +1,82 @@
+{
+  "title": "Tides: The Ocean's Rhythm",
+  "hook": "Did you know the moon controls the tides? Let's dive in.",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "title": "The Moon's Pull",
+      "description": "A wide shot of the moon orbiting Earth, with glowing water bulges forming on both sides.",
+      "narration": "The moon's gravity pulls on Earth's oceans, creating bulges of water on both sides of the planet.",
+      "visual_prompt": "A cinematic wide shot of the moon orbiting Earth at night, with glowing blue water bulges forming on both sides of the planet, with stars in the background and a soft, ethereal light effect.",
+      "camera_movement": "Slow zoom out from the moon to show Earth",
+      "subject_movement": "Moon orbits slowly, water bulges shift",
+      "lighting": "Soft moonlight and glowing water",
+      "environment": "Night sky, Earth and moon, ocean bulges",
+      "duration_s": 5.0,
+      "transition": "fade",
+      "required_assets": [
+        "moon",
+        "earth",
+        "ocean",
+        "stars"
+      ]
+    },
+    {
+      "scene_id": "s2",
+      "title": "High and Low Tides",
+      "description": "A time-lapse of the ocean rising and falling along a coastline, with waves crashing and receding.",
+      "narration": "As Earth rotates, these bulges move, causing high tides where they're closest and low tides where they're farthest.",
+      "visual_prompt": "A time-lapse of the ocean rising and falling along a rocky coastline, with waves crashing and receding, with a glowing sun and dramatic lighting.",
+      "camera_movement": "Slow dolly in and out along the shoreline",
+      "subject_movement": "Waves rise and fall, shoreline changes",
+      "lighting": "Dramatic sunlight with contrast between water and land",
+      "environment": "Coastline, ocean, sunset",
+      "duration_s": 6.0,
+      "transition": "cut",
+      "required_assets": [
+        "coastline",
+        "waves",
+        "sun",
+        "ocean"
+      ]
+    },
+    {
+      "scene_id": "s3",
+      "title": "A Daily Cycle",
+      "description": "A split-screen showing the moon's orbit and the corresponding tides on Earth, with a glowing timeline.",
+      "narration": "This gravitational pull creates two high tides and two low tides every 24 hours, shaping the ocean's rhythm.",
+      "visual_prompt": "A split-screen showing the moon's orbit and the corresponding tides on Earth, with a glowing timeline of 24 hours, cinematic and informative.",
+      "camera_movement": "Static with split-screen transition",
+      "subject_movement": "Moon orbits, tides shift on Earth",
+      "lighting": "Soft glow with timeline highlights",
+      "environment": "Split-screen with space and ocean",
+      "duration_s": 5.0,
+      "transition": "dissolve",
+      "required_assets": [
+        "moon",
+        "earth",
+        "timeline",
+        "ocean"
+      ]
+    },
+    {
+      "scene_id": "s4",
+      "title": "Ending",
+      "description": "Tides are more than just water movement\u2014they're a cosmic ballet that shapes our world.",
+      "narration": "Tides are more than just water movement\u2014they're a cosmic ballet that shapes our world.",
+      "visual_prompt": "A wide shot of the ocean at night, with the moon shining above, waves gently rolling, and a glowing cosmic effect.",
+      "camera_movement": "Slow zoom out from the ocean to the moon",
+      "subject_movement": "Waves move, moon remains still",
+      "lighting": "Glowing moonlight and ocean reflections",
+      "environment": "Night ocean, moon, cosmic effect",
+      "duration_s": 4.0,
+      "transition": "fade",
+      "required_assets": [
+        "ocean",
+        "moon",
+        "cosmic effect"
+      ]
+    }
+  ],
+  "call_to_action": "Next time you're by the sea, remember: the moon is pulling the waves."
+}

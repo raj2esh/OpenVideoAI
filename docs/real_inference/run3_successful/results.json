@@ -1,0 +1,242 @@
+{
+  "base_url": "http://localhost:8765",
+  "caps": {
+    "api_version": 1,
+    "version": "0.1.0",
+    "mock_mode": false,
+    "gpus": [
+      {
+        "index": 6,
+        "name": "NVIDIA RTX A6000",
+        "vram_total_mb": 49140,
+        "vram_used_mb": 1188,
+        "vram_free_mb": 47352
+      }
+    ],
+    "ram": {
+      "total_mb": 1031780,
+      "available_mb": 685683
+    },
+    "disk": {
+      "path": "/usershome/t25089/RJ/OpenVideoAI/server_data",
+      "total_gb": 22950.1,
+      "free_gb": 266.7
+    },
+    "loaded_model": null,
+    "current_job": null,
+    "limits": {
+      "max_upload_mb": 200,
+      "max_frames": 241,
+      "max_pixels": 921601,
+      "max_llm_tokens": 4096
+    },
+    "tasks": [
+      "captions",
+      "compose",
+      "enhance_prompt",
+      "i2v",
+      "script",
+      "storyboard",
+      "t2i",
+      "t2v",
+      "tts"
+    ],
+    "export": {
+      "container": [
+        "mp4"
+      ],
+      "video_codec": [
+        "h264"
+      ],
+      "audio_codec": [
+        "aac"
+      ],
+      "heights": [
+        480,
+        720,
+        1080
+      ],
+      "fps": [
+        24,
+        25,
+        30,
+        50,
+        60
+      ],
+      "aspects": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:5"
+      ],
+      "subtitles": true,
+      "transitions": [
+        "cut",
+        "dissolve",
+        "fade",
+        "fadeblack",
+        "slidedown",
+        "slideup",
+        "wipeleft",
+        "wiperight"
+      ],
+      "ffmpeg": {
+        "version": "ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers",
+        "gpl": true
+      }
+    },
+    "auth_required": true
+  },
+  "results": [
+    {
+      "step": "1 LLM script generation",
+      "model": "qwen3-8b",
+      "ok": true,
+      "title": "Tides: The Ocean's Rhythm",
+      "sections": 3,
+      "info": {
+        "seconds": 23.61,
+        "new_tokens": 335,
+        "attempts": 1
+      },
+      "wall_s": 24.3
+    },
+    {
+      "step": "2 LLM storyboard generation",
+      "model": "qwen3-8b",
+      "ok": true,
+      "title": "Tides: The Ocean's Rhythm",
+      "scenes": 4,
+      "scene_keys": [
+        "camera_movement",
+        "description",
+        "duration_s",
+        "environment",
+        "lighting",
+        "narration",
+        "required_assets",
+        "scene_id",
+        "subject_movement",
+        "title",
+        "transition",
+        "visual_prompt"
+      ],
+      "info": {
+        "seconds": 40.66,
+        "new_tokens": 897,
+        "attempts": 1
+      },
+      "wall_s": 42.1
+    },
+    {
+      "step": "3 Image generation",
+      "model": "sdxl-base-1.0",
+      "ok": true,
+      "prompt": "A cinematic wide shot of the moon orbiting Earth at night, with glowing blue water bulges forming on both sides of the planet, with stars in the background and a soft, ethereal light effect.",
+      "bytes": 1472832,
+      "params": "1344x768 steps=25 seed=1234",
+      "info": {
+        "seconds": 10.43,
+        "peak_vram_gb": 17.17,
+        "seed": 1234
+      },
+      "wall_s": 12.1
+    },
+    {
+      "step": "4 Text-to-video",
+      "model": "wan2.2-ti2v-5b",
+      "ok": true,
+      "prompt": "A cinematic wide shot of the moon orbiting Earth at night, with glowing blue water bulges forming on both sides of the planet, with stars in the background and a soft, ethereal light effect.",
+      "bytes": 118062,
+      "params": "832x480 49 frames (2.04s @24fps) steps=30 seed=7",
+      "info": {
+        "seconds": 77.1,
+        "peak_vram_gb": 34.1,
+        "frames": 49,
+        "resolution": "832x480",
+        "seed": 7,
+        "cpu_offload": false
+      },
+      "wall_s": 78.9
+    },
+    {
+      "step": "5 Image-to-video",
+      "model": "wan2.2-ti2v-5b",
+      "ok": true,
+      "bytes": 152257,
+      "params": "832x480 49 frames steps=25 seed=11, start image = SDXL output",
+      "info": {
+        "seconds": 418.2,
+        "peak_vram_gb": 27.13,
+        "frames": 49,
+        "resolution": "832x480",
+        "seed": 11,
+        "cpu_offload": true
+      },
+      "wall_s": 419.7
+    },
+    {
+      "step": "6 Speech synthesis",
+      "model": "kokoro-82m",
+      "ok": true,
+      "chars": 213,
+      "bytes": 656444,
+      "audio_s": 13.675,
+      "info": {
+        "seconds": 0.21,
+        "voice": "af_heart"
+      },
+      "wall_s": 2.0
+    },
+    {
+      "step": "7 Final composition / export",
+      "model": "ffmpeg",
+      "ok": true,
+      "bytes": 988949,
+      "info": {
+        "seconds": 4.19,
+        "duration_s": 3.54,
+        "bytes": 988949,
+        "resolution": "1280x720"
+      },
+      "timeline": {
+        "aspect": "16:9",
+        "height": 720,
+        "fps": 30,
+        "crf": 20,
+        "clips": [
+          {
+            "source": "job:69032c040e69/clip_seed7.mp4",
+            "trim_end": 2.0
+          },
+          {
+            "source": "job:445281c7020d/clip_seed11.mp4",
+            "transition": "fade",
+            "transition_s": 0.5
+          }
+        ],
+        "audio": [
+          {
+            "source": "job:2f482f1a68b7/narration.wav",
+            "volume": 1.0,
+            "fade_in": 0.2,
+            "fade_out": 0.5
+          }
+        ],
+        "subtitles": [
+          {
+            "start": 0.2,
+            "end": 2.0,
+            "text": "How ocean tides work"
+          },
+          {
+            "start": 2.2,
+            "end": 3.8,
+            "text": "Pulled by the moon"
+          }
+        ]
+      },
+      "wall_s": 6.0
+    }
+  ]
+}

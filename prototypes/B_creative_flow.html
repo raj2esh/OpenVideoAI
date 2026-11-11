@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype B — Creative Flow Workspace</title><style>
+:root{--bg:#101418;--n:#1a2128;--ln:#33414d;--ok:#5fd4a0;--run:#6cb4ff;--ink:#e6edf3;--mut:#7d8b99}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
+header{padding:12px 16px;border-bottom:1px solid var(--ln);font-weight:600}
+#g{flex:1;position:relative;overflow:auto;padding:24px}svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.row{display:flex;gap:56px;align-items:center;min-width:900px;position:relative}
+.node{width:150px;background:var(--n);border:1px solid var(--ln);border-radius:10px;padding:12px;cursor:pointer;position:relative}
+.node b{display:block;margin-bottom:4px}.node i{font:11px monospace;color:var(--mut);font-style:normal}
+.node.done{border-color:var(--ok)}.node.run{border-color:var(--run);animation:p 1.2s infinite}.node.sel{outline:2px solid #fff3}
+@keyframes p{50%{box-shadow:0 0 14px #6cb4ff55}}
+#insp{border-top:1px solid var(--ln);padding:14px;background:var(--n)}button{background:var(--run);border:0;padding:9px 14px;border-radius:6px;font-weight:600;cursor:pointer}
+@media(max-width:700px){.row{flex-direction:column;min-width:0;gap:28px}}
+</style></head><body><header>Flow · "Harbour documentary"</header><div id="g"><div class="row" id="r"></div></div>
+<div id="insp"><b id="it">Select a stage</b><p id="id" style="color:var(--mut);margin:6px 0 10px"></p><button id="bt" onclick="run()" disabled>Run stage</button></div>
+<script>const N=[["Brief","Idea, audience, style"],["Script","LLM · Qwen3-8B"],["Storyboard","Scenes + prompts"],["Images","SDXL"],["Video","Wan2.2 TI2V"],["Audio","Kokoro TTS"],["Export","MP4 · H.264"]];
+const st=N.map(()=>'idle');let cur=-1;const r=document.getElementById('r');
+N.forEach((n,i)=>{const d=document.createElement('div');d.className='node';d.innerHTML='<b>'+n[0]+'</b><i>'+n[1]+'</i><br><i class=s>idle</i>';d.onclick=()=>{cur=i;draw()};r.appendChild(d)});
+function draw(){[...r.children].forEach((e,i)=>{e.className='node '+(st[i]=='done'?'done':st[i]=='run'?'run':'')+(i==cur?' sel':'');e.querySelector('.s').textContent=st[i]});
+if(cur>=0){it.textContent=N[cur][0];id.textContent=N[cur][1]+' — '+(cur&&st[cur-1]!='done'?'blocked: previous stage incomplete':'ready');bt.disabled=!!(cur&&st[cur-1]!='done')||st[cur]=='run'}}
+function run(){const i=cur;st[i]='run';draw();setTimeout(()=>{st[i]='done';draw()},900)}</script></body></html>

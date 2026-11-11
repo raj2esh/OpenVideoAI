@@ -1,0 +1,24 @@
+{
+  "title": "Tides: The Ocean's Rhythm",
+  "hook": "Did you know the moon controls the tides? Let's dive in.",
+  "introduction": "The ocean's tides are a daily dance between Earth and the moon. Here's how it works.",
+  "sections": [
+    {
+      "heading": "The Moon's Pull",
+      "narration": "The moon's gravity pulls on Earth's oceans, creating bulges of water on both sides of the planet.",
+      "scene_description": "A wide shot of the moon orbiting Earth, with glowing water bulges forming on both sides."
+    },
+    {
+      "heading": "High and Low Tides",
+      "narration": "As Earth rotates, these bulges move, causing high tides where they're closest and low tides where they're farthest.",
+      "scene_description": "A time-lapse of the ocean rising and falling along a coastline, with waves crashing and receding."
+    },
+    {
+      "heading": "A Daily Cycle",
+      "narration": "This gravitational pull creates two high tides and two low tides every 24 hours, shaping the ocean's rhythm.",
+      "scene_description": "A split-screen showing the moon's orbit and the corresponding tides on Earth, with a glowing timeline."
+    }
+  ],
+  "ending": "Tides are more than just water movement\u2014they're a cosmic ballet that shapes our world.",
+  "call_to_action": "Next time you're by the sea, remember: the moon is pulling the waves."
+}

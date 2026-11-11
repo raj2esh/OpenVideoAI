@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Self-hosted LAN servers are commonly plain HTTP, and Android cannot express "private ranges only" here.
+     The app therefore enforces the policy in code (ServerUrlPolicy): https is required for any host that is not
+     loopback / RFC1918 / link-local / *.local, and the user is warned before any media is sent. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

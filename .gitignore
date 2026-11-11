@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+venv/
+models/
+logs/
+server/data/
+__pycache__/
+*.pyc
+.pytest_cache/

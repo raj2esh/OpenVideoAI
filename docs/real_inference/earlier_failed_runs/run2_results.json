@@ -1,0 +1,163 @@
+{
+  "base_url": "http://localhost:8765",
+  "caps": {
+    "api_version": 1,
+    "version": "0.1.0",
+    "mock_mode": false,
+    "gpus": [
+      {
+        "index": 6,
+        "name": "NVIDIA RTX A6000",
+        "vram_total_mb": 49140,
+        "vram_used_mb": 2,
+        "vram_free_mb": 48538
+      }
+    ],
+    "ram": {
+      "total_mb": 1031780,
+      "available_mb": 672960
+    },
+    "disk": {
+      "path": "/usershome/t25089/RJ/OpenVideoAI/server_data",
+      "total_gb": 22950.1,
+      "free_gb": 275.7
+    },
+    "loaded_model": null,
+    "current_job": null,
+    "limits": {
+      "max_upload_mb": 200,
+      "max_frames": 241,
+      "max_pixels": 921601,
+      "max_llm_tokens": 4096
+    },
+    "tasks": [
+      "captions",
+      "compose",
+      "enhance_prompt",
+      "i2v",
+      "script",
+      "storyboard",
+      "t2i",
+      "t2v",
+      "tts"
+    ],
+    "export": {
+      "container": [
+        "mp4"
+      ],
+      "video_codec": [
+        "h264"
+      ],
+      "audio_codec": [
+        "aac"
+      ],
+      "heights": [
+        480,
+        720,
+        1080
+      ],
+      "fps": [
+        24,
+        25,
+        30,
+        50,
+        60
+      ],
+      "aspects": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:5"
+      ],
+      "subtitles": true,
+      "transitions": [
+        "cut",
+        "dissolve",
+        "fade",
+        "fadeblack",
+        "slidedown",
+        "slideup",
+        "wipeleft",
+        "wiperight"
+      ],
+      "ffmpeg": {
+        "version": "ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers",
+        "gpl": true
+      }
+    },
+    "auth_required": true
+  },
+  "results": [
+    {
+      "step": "1 LLM script generation",
+      "model": "qwen3-8b",
+      "ok": true,
+      "title": "Tides: The Ocean's Rhythm",
+      "sections": 3,
+      "info": {
+        "seconds": 17.14,
+        "new_tokens": 316,
+        "attempts": 1
+      },
+      "wall_s": 18.9
+    },
+    {
+      "step": "2 LLM storyboard generation",
+      "model": "qwen3-8b",
+      "ok": true,
+      "title": "Tides: The Ocean's Rhythm",
+      "scenes": 3,
+      "scene_keys": [
+        "camera_movement",
+        "description",
+        "duration_s",
+        "environment",
+        "lighting",
+        "narration",
+        "required_assets",
+        "scene_id",
+        "subject_movement",
+        "title",
+        "transition",
+        "visual_prompt"
+      ],
+      "info": {
+        "seconds": 23.26,
+        "new_tokens": 760,
+        "attempts": 1
+      },
+      "wall_s": 24.1
+    },
+    {
+      "step": "3 Image generation",
+      "model": "sdxl-base-1.0",
+      "ok": false,
+      "error": "RuntimeError: job failed: OSError: Error no file named model_index.json found in directory /usershome/t25089/RJ/OpenVideoAI/models/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b.",
+      "wall_s": 2.0
+    },
+    {
+      "step": "4 Text-to-video",
+      "model": "wan2.2-ti2v-5b",
+      "ok": true,
+      "prompt": "A wide, cinematic shot of the moon orbiting Earth in space, with glowing waves forming in the ocean below. The moon is illuminated by sunlight, and the Earth is shown with a blue, swirling ocean. Style: cinematic documentary with a dark, deep space background.",
+      "bytes": 139931,
+      "params": "832x480 49 frames (2.04s @24fps) steps=30 seed=7",
+      "info": {
+        "seconds": 65.5,
+        "peak_vram_gb": 33.53,
+        "frames": 49,
+        "resolution": "832x480",
+        "seed": 7,
+        "cpu_offload": false
+      },
+      "wall_s": 67.0
+    },
+    {
+      "step": "5 Image-to-video",
+      "model": "wan2.2-ti2v-5b",
+      "ok": false,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: 'docs/real_inference_run2/scene1.png'",
+      "wall_s": 0.0
+    }
+  ]
+}
